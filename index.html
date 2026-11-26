@@ -1,0 +1,131 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="E-commerce de discos de vinilo de segunda mano. Catálogo, reseñas y contacto.">
+    <title>Vinyl Store | Discos de segunda mano</title>
+    <link rel="stylesheet" href="./css/style.css">
+</head>
+<body>
+
+    <header>
+        <a href="./index.html" aria-label="Ir al inicio">
+            <img src="./assets/img/04_GMNI.png" alt="Logo principal de Vinyl Store" class="logo">
+        </a>
+
+        <nav class="menu" aria-label="Menú principal">
+            <ul class="menu-principal">
+                <li><a href="./index.html">Inicio</a></li>
+                <li><a href="#product">Productos</a></li>
+                <li><a href="#review">Reseñas</a></li>
+                <li><a href="#contact">Contacto</a></li>
+            </ul>
+        </nav>
+
+        <!-- Botón carrito con contador -->
+        <button id="cart-toggle" class="cart-btn" type="button" aria-label="Abrir carrito">
+            🛒 <span id="cart-count" class="cart-count">0</span>
+        </button>
+    </header>
+
+    <main class="container-main">
+        <div class="description">
+            <h1>Mi sitio Web E-commerce</h1>
+            <p>Todo segunda selección.</p>
+            <a href="#product" class="btn-primary">Ver catálogo</a>
+        </div>
+    </main>
+
+    <!-- PRODUCTOS DESTACADOS -->
+    <section id="featured" class="container-featured">
+        <h2>Productos Destacados</h2>
+        <div id="featured-grid" class="featured-grid"></div>
+    </section>
+
+    <!-- CATÁLOGO CON FILTROS -->
+    <section id="product" class="container-product">
+        <h2>Nuestro Catálogo</h2>
+        <p class="description">Descripción de Productos</p>
+
+        <!-- Filtros por categoría (se generan dinámicamente) -->
+        <div id="filters" class="filters" aria-label="Filtrar por categoría"></div>
+
+        <div id="product-container" class="product-container" aria-live="polite">
+            <!-- Las product-card se inyectan por JS -->
+            <p class="loading">Cargando productos...</p>
+        </div>
+    </section>
+
+    <!-- RESEÑAS -->
+    <section id="review" class="container-review">
+        <h2>Opiniones de nuestros clientes</h2>
+        <div class="review-grid">
+            <article class="review-card">
+                <p>"Cumplen con los plazos de entrega y la calidad del producto es excelente."</p>
+                <span>Cosme Fulanito</span>
+            </article>
+            <article class="review-card">
+                <p>"Me puse la remera y se le salio la una manga, le corte la otra y ahora tengo una musculosa. Recomendadísimo."</p>
+                <span>Ana Gómez</span>
+            </article>
+            <article class="review-card">
+                <p>"Atención de primera y precios justos. Vuelvo a comprar seguro."</p>
+                <span>Luis Pérez</span>
+            </article>
+        </div>
+    </section>
+
+    <!-- CONTACTO -->
+    <section id="contact" class="container-contact">
+        <h2>Contactanos</h2>
+        <form id="contact-form" action="#" method="post" novalidate>
+            <fieldset>
+                <legend>Formulario de Contacto</legend>
+                <div>
+                    <label for="name">Nombre:</label>
+                    <input type="text" id="name" name="name" required minlength="3">
+                </div>
+                <div>
+                    <label for="email">Email:</label>
+                    <input type="email" id="email" name="email" required>
+                </div>
+                <div>
+                    <label for="message">Mensaje:</label>
+                    <textarea id="message" name="message" required minlength="10"></textarea>
+                </div>
+                <button type="submit">Enviar</button>
+                <p id="form-status" class="form-status" role="status"></p>
+            </fieldset>
+        </form>
+    </section>
+
+    <!-- MODAL CARRITO -->
+    <div id="cart-modal" class="cart-modal" role="dialog" aria-modal="true" aria-labelledby="cart-title">
+        <div class="cart-modal-content">
+            <header class="cart-header">
+                <h2 id="cart-title">Tu carrito</h2>
+                <button id="cart-close" class="cart-close" aria-label="Cerrar carrito">✕</button>
+            </header>
+            <div id="cart-items" class="cart-items">
+                <p class="cart-empty">Tu carrito está vacío.</p>
+            </div>
+            <footer class="cart-footer">
+                <p>Total: <strong id="cart-total">$0.00</strong></p>
+                <button id="checkout-btn" class="btn-checkout" type="button">Finalizar compra</button>
+                <button id="clear-cart-btn" class="btn-clear" type="button">Vaciar carrito</button>
+            </footer>
+        </div>
+    </div>
+
+    <footer>
+        <p>&copy; 2026 Vinyl Store. Todos los derechos reservados.</p>
+        <p>Alumno - Talento Tech</p>
+    </footer>
+
+    <!-- JS (al final del body para no bloquear el render) -->
+    <script src="./js/products.js"></script>
+    <script src="./js/cart.js"></script>
+    <script src="./js/main.js"></script>
+</body>
+</html>
